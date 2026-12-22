@@ -1,0 +1,41 @@
+postprocessor:
+  name: sisom_e
+  APS_mode: False
+  postprocessor_args:
+    # the other-class distance is searched in the first num_ref_classes classes
+    num_ref_classes: 10
+    # one block per supported ID dataset
+    dataset_args:
+      cifar10:
+        selection: radius_graph
+        build_ratio: 0.2
+        graph_radius: 0.5
+        nearest_reference: False
+        energy_weight: auto
+        sigmoid_alpha:
+          avgpool: 30
+          layer3: 1000
+          layer2: 0.001
+          layer1: 0.001
+      cifar100:
+        selection: radius_graph
+        build_ratio: 0.05
+        graph_radius: 5
+        nearest_reference: True
+        energy_weight: 0.9
+        sigmoid_alpha:
+          avgpool: 1
+          layer3: 0.1
+          layer2: 0.1
+          layer1: 0.1
+      imagenet:
+        selection: radius_graph
+        build_ratio: 0.1
+        graph_radius: 10
+        nearest_reference: True
+        energy_weight: auto
+        sigmoid_alpha:
+          avgpool: 3000
+          layer3: 300
+          layer2: 0.01
+          layer1: 1
