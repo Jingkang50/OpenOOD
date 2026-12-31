@@ -46,6 +46,7 @@ from .relation_postprocessor import RelationPostprocessor
 from .grood import GrOODPostprocessor
 from .vra_postprocessor import VRAPostprocessor
 from .forte_postprocessor import FortePostprocessor
+from .sisom_postprocessor import SisomPostprocessor
 
 
 def get_postprocessor(config: Config):
@@ -96,6 +97,8 @@ def get_postprocessor(config: Config):
         'grood': GrOODPostprocessor,
         'vra': VRAPostprocessor,
         'forte': FortePostprocessor,
+        'sisom': SisomPostprocessor,
+        'sisom_e': SisomPostprocessor,
     }
 
     return postprocessors[config.postprocessor.name](config)

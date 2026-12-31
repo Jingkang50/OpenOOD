@@ -17,7 +17,8 @@ from openood.postprocessors import (
     GENPostprocessor, NNGuidePostprocessor, RelationPostprocessor,
     T2FNormPostprocessor, ReweightOODPostprocessor, fDBDPostprocessor,
     AdaScalePostprocessor, IODINPostprocessor, NCIPostprocessor,CFOODPostprocessor,
-    VRAPostprocessor, GrOODPostprocessor, FortePostprocessor)
+    VRAPostprocessor, GrOODPostprocessor, FortePostprocessor,
+    SisomPostprocessor)
 from openood.utils.config import Config, merge_configs
 
 postprocessors = {
@@ -74,6 +75,8 @@ postprocessors = {
     'vra': VRAPostprocessor,
     'cfood': CFOODPostprocessor,
     'forte': FortePostprocessor,
+    'sisom': SisomPostprocessor,
+    'sisom_e': SisomPostprocessor,
 }
 
 link_prefix = 'https://raw.githubusercontent.com/Jingkang50/OpenOOD/main/configs/postprocessors/'
