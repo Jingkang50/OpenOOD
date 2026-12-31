@@ -50,10 +50,12 @@ parser.add_argument('--data-root', default=None)
 parser.add_argument('--root', default=None)
 args = parser.parse_args()
 
+if not args.tvs_pretrained:
+    assert args.ckpt_path is not None
+
 if args.root is not None:
     root = args.root
 elif not args.tvs_pretrained:
-    assert args.ckpt_path is not None
     root = '/'.join(args.ckpt_path.split('/')[:-1])
 else:
     root = os.path.join(
